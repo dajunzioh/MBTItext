@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI人格测试 | 粉黑主题</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-pink: #ff4d8d;
+            --dark-pink: #e63972;
+            --light-pink: #ff85b3;
+            --primary-black: #121212;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2d2d2d;
+            --light-gray: #444444;
+            --text-light: #f5f5f5;
+            --text-muted: #aaaaaa;
+        }
+        
+        body {
+            background-color: var(--primary-black);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--primary-pink);
+        }
+        
+        .logo {
+            color: var(--primary-pink);
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary-pink), var(--light-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .content-box {
+            background-color: var(--dark-gray);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--light-gray);
+        }
+        
+        /* 欢迎页面样式 */
+        .welcome-content {
+            text-align: center;
+        }
+        
+        .welcome-content p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .start-btn {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 77, 141, 0.3);
+        }
+        
+        .start-btn:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 77, 141, 0.4);
+        }
+        
+        /* 人格分类页面样式 */
+        .mbti-types-container {
+            margin-top: 40px;
+        }
+        
+        .mbti-types-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary-pink);
+        }
+        
+        .mbti-types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .mbti-type-card {
+            background-color: var(--medium-gray);
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mbti-type-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-pink);
+            box-shadow: 0 10px 20px rgba(255, 77, 141, 0.2);
+        }
+        
+        .mbti-type-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .mbti-type-code {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-pink);
+            letter-spacing: 2px;
+        }
+        
+        .mbti-type-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--dark-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .mbti-type-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .mbti-type-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .mbti-type-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .mbti-type-trait {
+            background-color: rgba(255, 77, 141, 0.1);
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            color: var(--light-pink);
+        }
+        
+        .dimension-indicator {
+            display: flex;
+            margin-top: 15px;
+            justify-content: space-between;
+        }
+        
+        .dimension-letter {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+            background-color: var(--light-gray);
+            color: var(--text-muted);
+        }
+        
+        .dimension-letter.active {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+        
+        /* 分类筛选器 */
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+        
+        /* 测试页面样式 */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: var(--medium-gray);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-pink), var(--light-pink));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question-number {
+            color: var(--primary-pink);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .option {
+            background-color: var(--medium-gray);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 18px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            border-color: var(--light-pink);
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-pink);
+            background-color: rgba(255, 77, 141, 0.1);
+        }
+        
+        .option-marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--light-gray);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .option.selected .option-marker {
+            border-color: var(--primary-pink);
+            background-color: var(--primary-pink);
+        }
+        
+        .option.selected .option-marker::after {
+            content: "✓";
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .option-text {
+            flex-grow: 1;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        
+        .nav-btn {
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background-color: var(--light-gray);
+        }
+        
+        .nav-btn.next {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+        
+        .nav-btn.next:hover:not(:disabled) {
+            background-color: var(--dark-pink);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* 结果页面样式 */
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .personality-type {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary-pink);
+            margin-bottom: 10px;
+            letter-spacing: 5px;
+        }
+        
+        .personality-name {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .result-description {
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .dimensions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .dimension {
+            background-color: var(--medium-gray);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .dimension-label {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--text-muted);
+        }
+        
+        .dimension-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-pink);
+        }
+        
+        .dimension-bar {
+            height: 8px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .dimension-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-pink), var(--light-pink));
+            border-radius: 4px;
+        }
+        
+        .traits-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .trait {
+            background-color: rgba(255, 77, 141, 0.1);
+            border: 1px solid var(--primary-pink);
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .action-btn {
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .action-btn.primary {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+        
+        .action-btn.primary:hover {
+            background-color: var(--dark-pink);
+        }
+        
+        /* 人格详情页面样式 */
+        .detail-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .detail-title {
+            font-size: 2rem;
+            background: linear-gradient(to right, var(--primary-pink), var(--light-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .back-btn {
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .detail-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .detail-content {
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+        
+        .detail-content ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-content li {
+            margin-bottom: 10px;
+        }
+        
+        .strength-list, .weakness-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .strength-item, .weakness-item {
+            background-color: var(--medium-gray);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-pink);
+        }
+        
+        .weakness-item {
+            border-left-color: var(--light-gray);
+        }
+        
+        .career-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .career-item {
+            background-color: var(--medium-gray);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+        
+        .career-item:hover {
+            border-color: var(--primary-pink);
+            transform: translateY(-5px);
+        }
+        
+        .famous-people {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .famous-person {
+            background-color: var(--medium-gray);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 180px;
+            border: 1px solid var(--light-gray);
+        }
+        
+        .person-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-pink);
+        }
+        
+        .person-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .person-role {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* 主页导航 */
+        .home-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .home-nav-btn {
+            background-color: var(--medium-gray);
+            color: var(--text-light);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .home-nav-btn:hover {
+            background-color: var(--light-gray);
+        }
+        
+        .home-nav-btn.active {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .content-box {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .personality-type {
+                font-size: 2.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+            
+            .detail-title {
+                font-size: 1.5rem;
+            }
+            
+            .result-actions, .home-nav {
+                flex-direction: column;
+            }
+            
+            .action-btn, .home-nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .mbti-types-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .category-filter {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .dimensions-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+            
+            .strength-list, .weakness-list, .career-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .famous-people {
+                gap: 10px;
+            }
+            
+            .famous-person {
+                width: 140px;
+                padding: 15px;
+            }
+            
+            .mbti-types-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+            </div>
+            <h1>MBTI人格测试</h1>
+            <p class="subtitle">探索你独特的性格类型，了解自己的行为偏好、决策方式以及与世界的互动模式</p>
+        </header>
+        
+        <main>
+            <!-- 主页导航 -->
+            <div class="home-nav">
+                <button id="nav-home" class="home-nav-btn active">
+                    <i class="fas fa-home"></i> 人格分类
+                </button>
+                <button id="nav-test" class="home-nav-btn">
+                    <i class="fas fa-clipboard-list"></i> 开始测试
+                </button>
+                <button id="nav-result" class="home-nav-btn hidden">
+                    <i class="fas fa-chart-bar"></i> 我的结果
+                </button>
+            </div>
+            
+            <!-- 人格分类页面 -->
+            <section id="home-page" class="content-box">
+                <h2 class="mbti-types-title">16种MBTI人格类型</h2>
+                
+                <div class="category-filter">
+                    <button class="filter-btn active" data-category="all">全部类型</button>
+                    <button class="filter-btn" data-category="analysts">分析家 (NT)</button>
+                    <button class="filter-btn" data-category="diplomats">外交家 (NF)</button>
+                    <button class="filter-btn" data-category="sentinels">守护者 (SJ)</button>
+                    <button class="filter-btn" data-category="explorers">探险家 (SP)</button>
+                </div>
+                
+                <div class="mbti-types-grid" id="mbti-types-container">
+                    <!-- 人格类型卡片将通过JavaScript动态插入 -->
+                </div>
+                
+                <div class="welcome-content">
+                    <h3>准备好发现你的MBTI类型了吗？</h3>
+                    <p>MBTI将人格分为16种独特类型，每种类型都有其独特的优势、沟通风格和决策方式。</p>
+                    <p>通过我们的专业测试，您可以在20分钟内了解自己的MBTI类型。</p>
+                    <button id="start-test-home" class="start-btn">开始测试</button>
+                </div>
+            </section>
+            
+            <!-- 欢迎页面 -->
+            <section id="welcome-page" class="content-box welcome-content hidden">
+                <h2>欢迎参加MBTI性格测试</h2>
+                <p>MBTI（迈尔斯-布里格斯类型指标）是一种人格类型理论模型，基于荣格的心理学类型理论发展而来。</p>
+                <p>本测试包含20道题目，将评估您在四个维度上的偏好：</p>
+                <ul style="text-align: left; margin: 20px 0; padding-left: 20px;">
+                    <li><strong>精力来源</strong>：外向(E) vs 内向(I)</li>
+                    <li><strong>信息获取</strong>：实感(S) vs 直觉(N)</li>
+                    <li><strong>决策方式</strong>：思维(T) vs 情感(F)</li>
+                    <li><strong>生活方式</strong>：判断(J) vs 知觉(P)</li>
+                </ul>
+                <p>完成测试后，您将获得一个4字母的人格类型代码，以及详细的性格分析。</p>
+                <button id="start-test" class="start-btn">开始测试</button>
+            </section>
+            
+            <!-- 测试页面 -->
+            <section id="test-page" class="content-box hidden">
+                <div class="progress-container">
+                    <div class="progress-label">
+                        <span>测试进度</span>
+                        <span id="progress-text">0/20</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div id="question-container">
+                    <!-- 问题将通过JavaScript动态插入 -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button id="prev-btn" class="nav-btn" disabled>
+                        <i class="fas fa-chevron-left"></i> 上一题
+                    </button>
+                    <button id="next-btn" class="nav-btn next">
+                        下一题 <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button id="submit-test" class="nav-btn next hidden">
+                        查看结果 <i class="fas fa-chart-bar"></i>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 结果页面 -->
+            <section id="result-page" class="content-box hidden">
+                <div class="result-header">
+                    <div class="personality-type" id="mbti-type">ISTJ</div>
+                    <div class="personality-name" id="personality-name">后勤部长型</div>
+                </div>
+                
+                <div class="result-description" id="result-description">
+                    <!-- 描述将通过JavaScript动态插入 -->
+                </div>
+                
+                <h3 style="margin-bottom: 20px; text-align: center;">您的性格维度</h3>
+                <div class="dimensions-container" id="dimensions-container">
+                    <!-- 维度结果将通过JavaScript动态插入 -->
+                </div>
+                
+                <h3 style="margin-bottom: 20px; text-align: center;">主要性格特质</h3>
+                <div class="traits-container" id="traits-container">
+                    <!-- 性格特质将通过JavaScript动态插入 -->
+                </div>
+                
+                <div class="result-actions">
+                    <button id="view-detail" class="action-btn primary">
+                        <i class="fas fa-info-circle"></i> 查看详细分析
+                    </button>
+                    <button id="reset-test" class="action-btn">
+                        <i class="fas fa-redo"></i> 重新测试
+                    </button>
+                </div>
+            </section>
+            
+            <!-- 人格详情页面 -->
+            <section id="detail-page" class="content-box hidden">
+                <div class="detail-nav">
+                    <button id="back-to-result" class="back-btn">
+                        <i class="fas fa-arrow-left"></i> 返回结果
+                    </button>
+                    <h2 class="detail-title" id="detail-type-title">ISTJ - 后勤部长型</h2>
+                </div>
+                
+                <div id="detail-content">
+                    <!-- 详细内容将通过JavaScript动态插入 -->
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>MBTI人格测试 © 2023 | 本测试基于迈尔斯-布里格斯类型指标理论，仅供自我了解和娱乐参考</p>
+            <p>测试结果会保存在您的浏览器本地存储中，不会上传到任何服务器</p>
+        </footer>
+    </div>
+
+    <script>
+        // MBTI测试数据
+        const mbtiQuestions = [
+            {
+                id: 1,
+                text: "当你参加一个社交活动时，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "主动与许多人交流，并且乐在其中", value: "E" },
+                    { text: "只与少数熟悉的人交谈，或更喜欢观察", value: "I" }
+                ]
+            },
+            {
+                id: 2,
+                text: "你更倾向于：",
+                dimension: "SN",
+                options: [
+                    { text: "关注具体的事实和细节", value: "S" },
+                    { text: "关注整体模式和可能性", value: "N" }
+                ]
+            },
+            {
+                id: 3,
+                text: "当你做决定时，通常更注重：",
+                dimension: "TF",
+                options: [
+                    { text: "逻辑、客观分析和一致性", value: "T" },
+                    { text: "价值观、人际关系和对他人的影响", value: "F" }
+                ]
+            },
+            {
+                id: 4,
+                text: "你的生活方式更倾向于：",
+                dimension: "JP",
+                options: [
+                    { text: "有计划、有组织、喜欢事情确定", value: "J" },
+                    { text: "灵活、自发、喜欢保持开放性", value: "P" }
+                ]
+            },
+            {
+                id: 5,
+                text: "在空闲时间，你更喜欢：",
+                dimension: "EI",
+                options: [
+                    { text: "与他人一起活动或参加聚会", value: "E" },
+                    { text: "独处或与一两个亲密的人相处", value: "I" }
+                ]
+            },
+            {
+                id: 6,
+                text: "学习新事物时，你更关注：",
+                dimension: "SN",
+                options: [
+                    { text: "具体的步骤和实际应用", value: "S" },
+                    { text: "总体概念和理论联系", value: "N" }
+                ]
+            },
+            {
+                id: 7,
+                text: "当朋友遇到问题时，你通常：",
+                dimension: "TF",
+                options: [
+                    { text: "分析问题并提供客观建议", value: "T" },
+                    { text: "表达理解并提供情感支持", value: "F" }
+                ]
+            },
+            {
+                id: 8,
+                text: "处理工作任务时，你更喜欢：",
+                dimension: "JP",
+                options: [
+                    { text: "按计划进行，提前完成", value: "J" },
+                    { text: "灵活安排，在最后期限前完成", value: "P" }
+                ]
+            },
+            {
+                id: 9,
+                text: "在团队中，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "主动发言，积极参与讨论", value: "E" },
+                    { text: "先思考，在必要时才发言", value: "I" }
+                ]
+            },
+            {
+                id: 10,
+                text: "当你描述一件事情时，更倾向于：",
+                dimension: "SN",
+                options: [
+                    { text: "具体描述事实和细节", value: "S" },
+                    { text: "描述整体印象和意义", value: "N" }
+                ]
+            },
+            {
+                id: 11,
+                text: "在评价他人时，你更看重：",
+                dimension: "TF",
+                options: [
+                    { text: "他们的能力和成就", value: "T" },
+                    { text: "他们的价值观和动机", value: "F" }
+                ]
+            },
+            {
+                id: 12,
+                text: "当计划旅行时，你通常：",
+                dimension: "JP",
+                options: [
+                    { text: "详细规划行程和活动", value: "J" },
+                    { text: "只确定大致方向，随机应变", value: "P" }
+                ]
+            },
+            {
+                id: 13,
+                text: "在社交场合中，你更愿意：",
+                dimension: "EI",
+                options: [
+                    { text: "成为注意力的中心", value: "E" },
+                    { text: "待在背景中，避免成为焦点", value: "I" }
+                ]
+            },
+            {
+                id: 14,
+                text: "当你看到一棵树时，你首先注意到：",
+                dimension: "SN",
+                options: [
+                    { text: "它的具体形态、颜色和大小", value: "S" },
+                    { text: "它给人的感觉或象征意义", value: "N" }
+                ]
+            },
+            {
+                id: 15,
+                text: "当需要批评他人时，你更注重：",
+                dimension: "TF",
+                options: [
+                    { text: "直接指出问题，确保正确性", value: "T" },
+                    { text: "以温和方式表达，照顾对方感受", value: "F" }
+                ]
+            },
+            {
+                id: 16,
+                text: "你的工作空间通常是：",
+                dimension: "JP",
+                options: [
+                    { text: "整洁有序，物品有固定位置", value: "J" },
+                    { text: "有些杂乱，但你知道东西在哪", value: "P" }
+                ]
+            },
+            {
+                id: 17,
+                text: "在大型会议中，你通常：",
+                dimension: "EI",
+                options: [
+                    { text: "积极参与讨论并发表意见", value: "E" },
+                    { text: "更多倾听和思考他人观点", value: "I" }
+                ]
+            },
+            {
+                id: 18,
+                text: "当你阅读小说时，更享受：",
+                dimension: "SN",
+                options: [
+                    { text: "生动具体的描写和情节", value: "S" },
+                    { text: "深刻的思想和象征意义", value: "N" }
+                ]
+            },
+            {
+                id: 19,
+                text: "做决定时，你更可能：",
+                dimension: "TF",
+                options: [
+                    { text: "遵循客观标准和原则", value: "T" },
+                    { text: "考虑个人价值观和特殊情况", value: "F" }
+                ]
+            },
+            {
+                id: 20,
+                text: "你通常觉得最后期限是：",
+                dimension: "JP",
+                options: [
+                    { text: "帮助我组织工作的有效工具", value: "J" },
+                    { text: "限制我自由发挥的束缚", value: "P" }
+                ]
+            }
+        ];
+
+        // MBTI类型详细描述数据
+        const mbtiDetailedDescriptions = {
+            "ISTJ": {
+                name: "后勤部长型",
+                shortDescription: "ISTJ型人格认真、负责且务实，他们相信事实和具体细节，重视传统和秩序。他们是可靠的执行者，善于将项目系统化并坚持到底。",
+                fullDescription: "ISTJ型人格是可靠的检查者，他们认真负责，致力于维持秩序和传统。他们非常务实，注重事实和具体细节，擅长创建和实施系统，确保任务高效完成。ISTJ型的人重视稳定和安全，他们的决策基于过去的经验和可靠的信息。他们通常是组织和家庭中可以信赖的支柱，以极高的责任感履行自己的义务。",
+                strengths: [
+                    "诚实、直接、值得信赖",
+                    "强烈的责任感和义务感",
+                    "冷静务实，能稳定情绪",
+                    "注重细节，工作精确",
+                    "善于制定和实施系统"
+                ],
+                weaknesses: [
+                    "可能显得固执，不愿改变",
+                    "有时过于注重规则和传统",
+                    "可能忽视他人的情感需求",
+                    "不善于表达情感",
+                    "可能对新想法持怀疑态度"
+                ],
+                careerSuggestions: [
+                    "会计/审计师",
+                    "数据分析师",
+                    "项目经理",
+                    "行政管理者",
+                    "质量控制专员",
+                    "法律助理",
+                    "药剂师",
+                    "军官/警察"
+                ],
+                famousPeople: [
+                    { name: "乔治·华盛顿", role: "美国第一任总统" },
+                    { name: "娜塔莉·波特曼", role: "奥斯卡影后" },
+                    { name: "安格拉·默克尔", role: "德国前总理" },
+                    { name: "杰夫·贝佐斯", role: "亚马逊创始人" },
+                    { name: "沃伦·巴菲特", role: "投资家" }
+                ],
+                comparison: {
+                    similar: "与ESTJ和ISFJ相似，都重视责任和秩序",
+                    different: "与ENFP和INTP差异较大，后者更注重可能性和创新"
+                },
+                category: "sentinels",
+                traits: ["负责可靠", "注重细节", "有条不紊", "务实实际", "传统保守", "重视规则"]
+            },
+            "ISFJ": {
+                name: "守护者型",
+                shortDescription: "ISFJ型人格温暖、体贴且乐于助人，他们重视和谐，善于观察他人的需求。他们责任心强，致力于履行自己的义务，是团队中默默付出的支持者。",
+                fullDescription: "ISFJ型人格是温暖的保护者，他们安静、友善、有责任心，致力于维护和谐与稳定。ISFJ型的人非常注重细节，记忆力出色，尤其擅长记住与个人相关的信息。他们善于观察他人的需求，并默默提供帮助，但往往不喜欢成为关注的焦点。ISFJ型的人重视传统和家庭，在稳定、结构化的环境中表现最佳。",
+                strengths: [
+                    "温暖、体贴、支持他人",
+                    "极强的责任感和可靠性",
+                    "注重细节，记忆力出色",
+                    "善于维护和谐环境",
+                    "务实且注重实际效果"
+                ],
+                weaknesses: [
+                    "可能过于自我牺牲",
+                    "不善于表达自己的需求",
+                    "对批评过度敏感",
+                    "可能抗拒改变",
+                    "有时过于关注细节而忽略大局"
+                ],
+                careerSuggestions: [
+                    "护士/护理人员",
+                    "教师/教育工作者",
+                    "社工/心理咨询师",
+                    "行政助理",
+                    "图书管理员",
+                    "人力资源专员",
+                    "室内设计师",
+                    "会计师"
+                ],
+                famousPeople: [
+                    { name: "特蕾莎修女", role: "人道主义者" },
+                    { name: "凯特·米德尔顿", role: "英国王妃" },
+                    { name: "罗莎·帕克斯", role: "民权活动家" },
+                    { name: "艾米莉·布朗特", role: "演员" },
+                    { name: "刘德华", role: "演员/歌手" }
+                ],
+                comparison: {
+                    similar: "与ISTJ和ESFJ相似，都重视责任和和谐",
+                    different: "与ENTP和INTJ差异较大，后者更注重创新和战略"
+                },
+                category: "sentinels",
+                traits: ["体贴关怀", "忠诚可靠", "细致入微", "传统守序", "谦虚谨慎", "善于支持"]
+            },
+            "INFJ": {
+                name: "提倡者型",
+                shortDescription: "INFJ型人格富有洞察力、理想主义且原则性强，他们致力于实现自己的愿景，为他人谋福祉。他们往往能深刻理解他人的情感和动机，是安静而有影响力的领导者。",
+                fullDescription: "INFJ型人格是富有洞察力的理想主义者，他们安静而神秘，同时具有深刻的理想主义和务实的决心。INFJ型的人具有罕见的洞察他人动机和能力的天赋，常常能理解别人甚至超过理解自己。他们受强烈的价值观引导，致力于实现自己的理想愿景，为他人谋福祉。INFJ型的人创造力强，善于语言表达，渴望深度和有意义的联系。",
+                strengths: [
+                    "深刻的洞察力和直觉",
+                    "坚定的理想主义和原则性",
+                    "富有创造力和想象力",
+                    "善于理解他人情感和动机",
+                    "致力于帮助他人成长"
+                ],
+                weaknesses: [
+                    "可能过于理想主义",
+                    "对批评非常敏感",
+                    "可能忽视实际细节",
+                    "容易过度投入而精疲力竭",
+                    "不善于处理冲突和对抗"
+                ],
+                careerSuggestions: [
+                    "心理咨询师",
+                    "作家/诗人",
+                    "艺术家/设计师",
+                    "人力资源顾问",
+                    "牧师/宗教工作者",
+                    "社会工作者",
+                    "教育家",
+                    "非营利组织管理者"
+                ],
+                famousPeople: [
+                    { name: "纳尔逊·曼德拉", role: "南非前总统" },
+                    { name: "马丁·路德·金", role: "民权领袖" },
+                    { name: "卡尔·荣格", role: "心理学家" },
+                    { name: "Lady Gaga", role: "歌手/演员" },
+                    { name: "摩根·弗里曼", role: "演员" }
+                ],
+                comparison: {
+                    similar: "与INFP和ENFJ相似，都重视价值观和理想",
+                    different: "与ESTP和ISTP差异较大，后者更注重实际和当下"
+                },
+                category: "diplomats",
+                traits: ["富有洞察", "理想主义", "原则性强", "富有创意", "善解人意", "追求意义"]
+            },
+            "INTJ": {
+                name: "建筑师型",
+                shortDescription: "INTJ型人格是战略的思想者，具有强大的分析能力和原创思维。他们善于看到全局，制定长期计划并坚持不懈地执行。INTJ型的人独立自主，对自己的能力和判断充满信心。",
+                fullDescription: "INTJ型人格是富有想象力和战略的思想者，他们具有强大的分析能力和原创思维。INTJ型的人善于看到全局，识别模式，并制定复杂的长期计划来实现自己的目标。他们独立思考，对自己的能力和判断充满信心，是天然的问题解决者和系统构建者。INTJ型的人求知欲强，不断追求知识和能力提升，但可能忽视情感和人际关系方面。",
+                strengths: [
+                    "强大的战略思维能力",
+                    "独立自主，意志坚定",
+                    "善于分析复杂问题",
+                    "求知欲强，不断学习",
+                    "高效且注重结果"
+                ],
+                weaknesses: [
+                    "可能显得傲慢或冷漠",
+                    "不善于表达情感",
+                    "可能忽视实际细节",
+                    "对低效率缺乏耐心",
+                    "可能过于批判他人"
+                ],
+                careerSuggestions: [
+                    "科学家/研究员",
+                    "战略规划师",
+                    "系统分析师",
+                    "工程师",
+                    "投资银行家",
+                    "大学教授",
+                    "软件架构师",
+                    "管理顾问"
+                ],
+                famousPeople: [
+                    { name: "艾萨克·牛顿", role: "物理学家" },
+                    { name: "弗里德里希·尼采", role: "哲学家" },
+                    { name: "埃隆·马斯克", role: "企业家" },
+                    { name: "克里斯托弗·诺兰", role: "导演" },
+                    { name: "马克·扎克伯格", role: "Facebook创始人" }
+                ],
+                comparison: {
+                    similar: "与INTP和ENTJ相似，都注重战略和分析",
+                    different: "与ESFP和ISFJ差异较大，后者更注重情感和实际"
+                },
+                category: "analysts",
+                traits: ["战略思维", "独立自主", "意志坚定", "求知欲强", "创新思维", "追求效率"]
+            },
+            "ISTP": {
+                name: "鉴赏家型",
+                shortDescription: "ISTP型人格是冷静的观察者，善于分析情况并找到实用的解决方案。他们喜欢动手操作，擅长使用工具和机械。ISTP型的人灵活适应，享受当下，在危机中保持冷静。",
+                fullDescription: "ISTP型人格是灵活务实的工匠，他们冷静、理性，善于分析情况并找到实用的解决方案。ISTP型的人喜欢动手操作，擅长使用工具和机械，通常对运动、机械或技术有浓厚兴趣。他们活在当下，享受感官体验，在危机中保持冷静，是解决问题的能手。ISTP型的人独立自主，不喜欢被规则和传统束缚，喜欢按照自己的方式做事。",
+                strengths: [
+                    "冷静理性，善于分析",
+                    "动手能力强，擅长解决问题",
+                    "灵活适应新情况",
+                    "在危机中保持冷静",
+                    "享受当下，注重实际体验"
+                ],
+                weaknesses: [
+                    "可能显得冷漠或不关心",
+                    "不善于表达情感",
+                    "可能冲动冒险",
+                    "对长期承诺缺乏耐心",
+                    "可能忽视规则和传统"
+                ],
+                careerSuggestions: [
+                    "机械师/工程师",
+                    "飞行员/赛车手",
+                    "计算机技术员",
+                    "急救人员",
+                    "运动员/教练",
+                    "侦探/法医",
+                    "摄影师",
+                    "电工/技工"
+                ],
+                famousPeople: [
+                    { name: "汤姆·克鲁斯", role: "演员" },
+                    { name: "迈克尔·乔丹", role: "篮球运动员" },
+                    { name: "克林特·伊斯特伍德", role: "演员/导演" },
+                    { name: "贝尔·格里尔斯", role: "探险家" },
+                    { name: "史蒂夫·乔布斯", role: "苹果创始人" }
+                ],
+                comparison: {
+                    similar: "与ESTP和INTP相似，都注重实际和分析",
+                    different: "与ENFJ和INFJ差异较大，后者更注重情感和理想"
+                },
+                category: "explorers",
+                traits: ["灵活适应", "冷静理性", "动手能力强", "注重实效", "喜欢冒险", "独立自主"]
+            },
+            "ISFP": {
+                name: "探险家型",
+                shortDescription: "ISFP型人格温和、敏感且富有艺术气质，他们活在当下，通过五感体验世界。他们重视和谐，避免冲突，以行动而非言语表达关怀。",
+                fullDescription: "ISFP型人格是温和的艺术爱好者，他们安静、友善、敏感，具有强烈的审美意识。ISFP型的人活在当下，通过五感体验世界，对美有深刻欣赏。他们重视和谐，避免冲突，通常以行动而非言语表达关怀。ISFP型的人灵活随和，不喜欢被规则和计划束缚，喜欢按照自己的节奏生活。他们通常具有艺术天赋，喜欢通过艺术、设计或自然表达自己。",
+                strengths: [
+                    "审美敏锐，富有艺术气质",
+                    "温和体贴，善解人意",
+                    "活在当下，享受感官体验",
+                    "灵活适应，不喜冲突",
+                    "以行动表达关怀"
+                ],
+                weaknesses: [
+                    "可能过于敏感",
+                    "不善于表达自己的需求",
+                    "可能避免必要的冲突",
+                    "对批评反应强烈",
+                    "可能缺乏长期规划"
+                ],
+                careerSuggestions: [
+                    "艺术家/画家",
+                    "设计师/造型师",
+                    "音乐家/作曲家",
+                    "兽医/动物护理",
+                    "园丁/花艺师",
+                    "按摩治疗师",
+                    "厨师/烘焙师",
+                    "摄影师"
+                ],
+                famousPeople: [
+                    { name: "迈克尔·杰克逊", role: "歌手" },
+                    { name: "奥黛丽·赫本", role: "演员" },
+                    { name: "弗雷迪·默丘里", role: "皇后乐队主唱" },
+                    { name: "威廉·莎士比亚", role: "剧作家" },
+                    { name: "碧昂丝", role: "歌手" }
+                ],
+                comparison: {
+                    similar: "与ESFP和INFP相似，都注重审美和情感",
+                    different: "与ENTJ和ISTJ差异较大，后者更注重组织和效率"
+                },
+                category: "explorers",
+                traits: ["艺术敏感", "温和体贴", "灵活随和", "注重审美", "活在当下", "避免冲突"]
+            },
+            "INFP": {
+                name: "调停者型",
+                shortDescription: "INFP型人格是 idealistic 的调解者，受核心价值观引导，致力于让世界变得更美好。他们富有创造力，善于语言表达，渴望深度和有意义的联系。",
+                fullDescription: "INFP型人格是富有创造力的理想主义者，他们安静、开放、富有想象力，受核心价值观和信念引导。INFP型的人致力于让世界变得更美好，对不公正和虚伪敏感。他们富有创造力，善于语言表达，渴望深度和有意义的联系。INFP型的人适应性强，除非价值观受到威胁，否则通常保持开放和包容。他们通常是支持者和调解者，帮助他人实现潜力。",
+                strengths: [
+                    "富有理想和创造力",
+                    "善于语言表达和沟通",
+                    "开放包容，适应性强",
+                    "重视深度联系和意义",
+                    "致力于帮助他人成长"
+                ],
+                weaknesses: [
+                    "可能过于理想主义",
+                    "对批评非常敏感",
+                    "可能忽视实际细节",
+                    "容易感到不知所措",
+                    "可能避免必要的冲突"
+                ],
+                careerSuggestions: [
+                    "作家/诗人",
+                    "心理咨询师",
+                    "艺术家/设计师",
+                    "社工/社区工作者",
+                    "记者/编辑",
+                    "翻译/语言教师",
+                    "音乐家/作曲家",
+                    "人力资源专员"
+                ],
+                famousPeople: [
+                    { name: "威廉·莎士比亚", role: "剧作家" },
+                    { name: "J·K·罗琳", role: "作家" },
+                    { name: "约翰·列侬", role: "音乐家" },
+                    { name: "弗吉尼亚·伍尔夫", role: "作家" },
+                    { name: "蒂姆·伯顿", role: "导演" }
+                ],
+                comparison: {
+                    similar: "与INFJ和ENFP相似，都注重理想和创造力",
+                    different: "与ESTJ和ISTP差异较大，后者更注重实际和效率"
+                },
+                category: "diplomats",
+                traits: ["理想主义", "富有同情", "创意表达", "价值观驱动", "适应性强", "寻求和谐"]
+            },
+            "INTP": {
+                name: "逻辑学家型",
+                shortDescription: "INTP型人格是 innovative 的思想家，对知识充满渴望，喜欢分析、理论和逻辑。他们善于发现概念之间的不一致，并提出创新的解决方案。",
+                fullDescription: "INTP型人格是创新理论家，他们安静、内省、善于分析，对知识充满渴望。INTP型的人喜欢分析、理论和逻辑，善于发现概念之间的不一致，并提出创新的解决方案。他们独立思考，重视精确性，对复杂问题有浓厚的兴趣。INTP型的人通常是知识追求者，喜欢探索抽象概念和理论，但可能忽视实际应用和情感方面。",
+                strengths: [
+                    "强大的逻辑分析能力",
+                    "独立思考，富有创意",
+                    "求知欲强，热爱学习",
+                    "善于发现概念间联系",
+                    "客观公正，重视精确"
+                ],
+                weaknesses: [
+                    "可能显得冷漠或疏远",
+                    "不善于表达情感",
+                    "可能忽视实际细节",
+                    "对常规事务缺乏耐心",
+                    "可能过于理论化"
+                ],
+                careerSuggestions: [
+                    "科学家/研究员",
+                    "哲学家",
+                    "数学家",
+                    "计算机程序员",
+                    "大学教授",
+                    "战略分析师",
+                    "建筑师",
+                    "法律顾问"
+                ],
+                famousPeople: [
+                    { name: "阿尔伯特·爱因斯坦", role: "物理学家" },
+                    { name: "查尔斯·达尔文", role: "生物学家" },
+                    { name: "比尔·盖茨", role: "微软创始人" },
+                    { name: "苏格拉底", role: "哲学家" },
+                    { name: "艾玛·沃特森", role: "演员/活动家" }
+                ],
+                comparison: {
+                    similar: "与INTJ和ENTP相似，都注重分析和创新",
+                    different: "与ESFJ和ISFJ差异较大，后者更注重情感和传统"
+                },
+                category: "analysts",
+                traits: ["逻辑思维", "创新思维", "求知欲强", "独立思考", "概念分析", "注重精确"]
+            },
+            "ESTP": {
+                name: "企业家型",
+                shortDescription: "ESTP型人格精力充沛、机智敏锐，享受处在行动的中心。他们善于观察，注重实效，能快速适应新情况并解决问题。",
+                fullDescription: "ESTP型人格是精力充沛的企业家，他们外向、务实、灵活，享受处在行动的中心。ESTP型的人善于观察，注重实效，能快速适应新情况并解决问题。他们喜欢冒险，享受物质享受和感官体验，是充满活力的 trouble-shooter。ESTP型的人通常擅长说服他人，善于发现机会，但可能忽视长期后果和情感方面。",
+                strengths: [
+                    "精力充沛，行动导向",
+                    "机智敏锐，善于观察",
+                    "灵活适应新情况",
+                    "善于解决问题",
+                    "享受冒险和挑战"
+                ],
+                weaknesses: [
+                    "可能冲动冒险",
+                    "对常规事务缺乏耐心",
+                    "可能忽视长期后果",
+                    "不善于表达深层情感",
+                    "可能忽视规则和传统"
+                ],
+                careerSuggestions: [
+                    "销售经理",
+                    "企业家",
+                    "运动员/教练",
+                    "警察/消防员",
+                    "市场营销专员",
+                    "股票交易员",
+                    "飞行员",
+                    "活动策划"
+                ],
+                famousPeople: [
+                    { name: "欧内斯特·海明威", role: "作家" },
+                    { name: "唐纳德·特朗普", role: "美国前总统" },
+                    { name: "麦当娜", role: "歌手" },
+                    { name: "杰克·尼科尔森", role: "演员" },
+                    { name: "埃迪·墨菲", role: "演员/喜剧人" }
+                ],
+                comparison: {
+                    similar: "与ESFP和ISTP相似，都注重行动和实际",
+                    different: "与INFJ和INTJ差异较大，后者更注重理想和战略"
+                },
+                category: "explorers",
+                traits: ["精力充沛", "机智敏锐", "注重实效", "喜欢冒险", "适应性强", "活在当下"]
+            },
+            "ESFP": {
+                name: "表演者型",
+                shortDescription: "ESFP型人格 spontaneous、精力充沛且热爱娱乐，他们享受生活，喜欢让他人也感到快乐。他们观察力敏锐，善于适应，注重实际，喜欢通过实践学习。",
+                fullDescription: "ESFP型人格是热情的表演者，他们外向、友好、充满活力，享受生活并喜欢让他人也感到快乐。ESFP型的人观察力敏锐，善于适应，注重实际，喜欢通过实践学习。他们通常是聚会的生命和灵魂，善于营造欢乐氛围，擅长与他人建立即时联系。ESFP型的人活在当下，享受感官体验，但可能忽视长期规划和抽象思考。",
+                strengths: [
+                    "热情洋溢，善于社交",
+                    "观察敏锐，注重实际",
+                    "灵活适应新环境",
+                    "善于营造欢乐氛围",
+                    "实践导向，动手能力强"
+                ],
+                weaknesses: [
+                    "可能过于关注当下",
+                    "对理论思考缺乏耐心",
+                    "可能忽视长期规划",
+                    "对批评敏感",
+                    "可能冲动行事"
+                ],
+                careerSuggestions: [
+                    "演员/表演者",
+                    "活动策划",
+                    "销售专员",
+                    "旅游向导",
+                    "健身教练",
+                    "幼教老师",
+                    "餐饮服务",
+                    "时尚顾问"
+                ],
+                famousPeople: [
+                    { name: "玛丽莲·梦露", role: "演员" },
+                    { name: "埃尔维斯·普雷斯利", role: "歌手" },
+                    { name: "威尔·史密斯", role: "演员" },
+                    { name: "金·卡戴珊", role: "电视名人" },
+                    { name: "迈克尔·杰克逊", role: "歌手" }
+                ],
+                comparison: {
+                    similar: "与ESTP和ENFP相似，都注重社交和体验",
+                    different: "与INTJ和ISTJ差异较大，后者更注重战略和组织"
+                },
+                category: "explorers",
+                traits: ["热情洋溢", "善于交际", "实践学习", "观察敏锐", "灵活适应", "享受当下"]
+            },
+            "ENFP": {
+                name: "竞选者型",
+                shortDescription: "ENFP型人格热情、富有创造力且 sociable，他们能看到各种可能性，并热情地追求新的想法。他们善于理解他人，渴望深度联系，是充满激情的倡导者。",
+                fullDescription: "ENFP型人格是热情的倡导者，他们外向、热情、富有创造力，能看到各种可能性，并热情地追求新的想法。ENFP型的人善于理解他人，渴望深度和有意义的联系，是充满激情的倡导者。他们适应性强，喜欢探索新领域和结识新朋友，善于激励和鼓舞他人。ENFP型的人通常是创新的催化剂，但可能缺乏坚持完成项目的耐心。",
+                strengths: [
+                    "热情洋溢，善于激励他人",
+                    "富有创造力，看到多种可能性",
+                    "善于理解他人情感",
+                    "适应性强，喜欢探索",
+                    "善于沟通和表达"
+                ],
+                weaknesses: [
+                    "可能缺乏专注和坚持",
+                    "对细节缺乏耐心",
+                    "可能过度承诺",
+                    "对批评敏感",
+                    "可能忽视实际限制"
+                ],
+                careerSuggestions: [
+                    "心理咨询师",
+                    "记者/作家",
+                    "市场营销专员",
+                    "活动策划",
+                    "教师/培训师",
+                    "艺术家/设计师",
+                    "人力资源顾问",
+                    "社会企业家"
+                ],
+                famousPeople: [
+                    { name: "罗宾·威廉姆斯", role: "演员/喜剧人" },
+                    { name: "奥普拉·温弗瑞", role: "电视主持人" },
+                    { name: "马克·吐温", role: "作家" },
+                    { name: "罗伯特·唐尼", role: "演员" },
+                    { name: "艾伦·德杰尼勒斯", role: "电视主持人" }
+                ],
+                comparison: {
+                    similar: "与ENFJ和INFP相似，都注重人际关系和理想",
+                    different: "与ISTJ和ESTJ差异较大，后者更注重组织和传统"
+                },
+                category: "diplomats",
+                traits: ["热情洋溢", "富有创意", "善于交际", "充满好奇", "适应性强", "理想主义"]
+            },
+            "ENTP": {
+                name: "辩论家型",
+                shortDescription: "ENTP型人格聪明、好奇且思想敏捷，他们善于看到问题的各个方面，并享受智力上的辩论。他们富有创造力，善于战略思考，喜欢挑战现状。",
+                fullDescription: "ENTP型人格是机智的辩论家，他们外向、聪明、思想敏捷，善于看到问题的各个方面，并享受智力上的辩论。ENTP型的人富有创造力，善于战略思考，喜欢挑战现状和传统观念。他们通常是创新的倡导者，善于发现新的可能性和解决方案。ENTP型的人充满活力，善于激励他人，但可能缺乏坚持完成项目的耐心。",
+                strengths: [
+                    "聪明好奇，思想敏捷",
+                    "富有创造力，善于创新",
+                    "善于辩论和说服",
+                    "战略思考，看到多种可能",
+                    "充满活力，善于激励"
+                ],
+                weaknesses: [
+                    "可能缺乏耐心完成项目",
+                    "可能忽视细节",
+                    "可能过于争论",
+                    "对常规事务缺乏兴趣",
+                    "可能忽视他人情感"
+                ],
+                careerSuggestions: [
+                    "企业家",
+                    "律师",
+                    "市场营销专员",
+                    "咨询顾问",
+                    "发明家",
+                    "记者",
+                    "政治顾问",
+                    "软件开发者"
+                ],
+                famousPeople: [
+                    { name: "托马斯·爱迪生", role: "发明家" },
+                    { name: "沃尔特·迪士尼", role: "迪士尼创始人" },
+                    { name: "马克·吐温", role: "作家" },
+                    { name: "理查德·费曼", role: "物理学家" },
+                    { name: "史蒂夫·乔布斯", role: "苹果创始人" }
+                ],
+                comparison: {
+                    similar: "与ENTJ和INTP相似，都注重创新和分析",
+                    different: "与ISFJ和ESFJ差异较大，后者更注重传统和和谐"
+                },
+                category: "analysts",
+                traits: ["聪明好奇", "思维敏捷", "富有创意", "善于辩论", "战略思考", "充满活力"]
+            },
+            "ESTJ": {
+                name: "总经理型",
+                shortDescription: "ESTJ型人格务实、果断且善于组织，他们重视效率、结构和传统。他们是天生的管理者，善于制定计划并确保任务完成。",
+                fullDescription: "ESTJ型人格是高效的监督者，他们外向、务实、果断，善于组织和管理。ESTJ型的人重视效率、结构和传统，是天生管理者，善于制定计划并确保任务完成。他们直接坦率，重视责任和承诺，是社区和组织中的支柱。ESTJ型的人通常遵循既定规则和程序，但可能缺乏灵活性和对创新的开放态度。",
+                strengths: [
+                    "务实果断，善于决策",
+                    "善于组织和管理",
+                    "重视效率，行动导向",
+                    "直接坦率，值得信赖",
+                    "责任感强，遵守承诺"
+                ],
+                weaknesses: [
+                    "可能缺乏灵活性",
+                    "可能忽视他人情感",
+                    "可能过于注重规则",
+                    "对新想法持怀疑态度",
+                    "可能显得专横"
+                ],
+                careerSuggestions: [
+                    "项目经理",
+                    "军官/警察",
+                    "行政管理者",
+                    "法官/律师",
+                    "财务经理",
+                    "教师/教练",
+                    "销售经理",
+                    "运营经理"
+                ],
+                famousPeople: [
+                    { name: "乔治·华盛顿", role: "美国第一任总统" },
+                    { name: "约翰·D·洛克菲勒", role: "实业家" },
+                    { name: "露西尔·鲍尔", role: "演员/喜剧人" },
+                    { name: "詹姆斯·门罗", role: "美国前总统" },
+                    { name: "米歇尔·奥巴马", role: "美国前第一夫人" }
+                ],
+                comparison: {
+                    similar: "与ISTJ和ENTJ相似，都注重组织和效率",
+                    different: "与INFP和ENFP差异较大，后者更注重理想和可能性"
+                },
+                category: "sentinels",
+                traits: ["务实果断", "善于组织", "重视效率", "直接坦率", "责任感强", "传统守序"]
+            },
+            "ESFJ": {
+                name: "执政官型",
+                shortDescription: "ESFJ型人格热心、尽责且善于合作，他们重视和谐，善于察觉他人的情感需求。他们喜欢帮助他人，在传统和稳定的环境中茁壮成长。",
+                fullDescription: "ESFJ型人格是热情的帮助者，他们外向、热心、尽责，重视和谐与合作。ESFJ型的人善于察觉他人的情感需求，喜欢帮助他人，在传统和稳定的环境中茁壮成长。他们善于交际，重视社会联系和传统价值观，是出色的组织者和活动家。ESFJ型的人通常遵循社会规范和期望，但可能缺乏对非传统观点的理解。",
+                strengths: [
+                    "热心尽责，善于合作",
+                    "善于察觉他人需求",
+                    "重视和谐，避免冲突",
+                    "善于交际和组织活动",
+                    "遵守传统，值得信赖"
+                ],
+                weaknesses: [
+                    "可能过于关注他人看法",
+                    "对批评过度敏感",
+                    "可能抗拒改变",
+                    "可能忽视自己的需求",
+                    "可能过于传统"
+                ],
+                careerSuggestions: [
+                    "护士/护理人员",
+                    "教师/教育工作者",
+                    "社工/社区工作者",
+                    "人力资源专员",
+                    "活动策划",
+                    "销售顾问",
+                    "行政助理",
+                    "客户服务经理"
+                ],
+                famousPeople: [
+                    { name: "比尔·克林顿", role: "美国前总统" },
+                    { name: "泰勒·斯威夫特", role: "歌手" },
+                    { name: "史蒂夫·哈维", role: "电视主持人" },
+                    { name: "多莉·帕顿", role: "歌手" },
+                    { name: "詹妮弗·加纳", role: "演员" }
+                ],
+                comparison: {
+                    similar: "与ISFJ和ENFJ相似，都注重和谐和帮助他人",
+                    different: "与INTP和ISTP差异较大，后者更注重分析和独立"
+                },
+                category: "sentinels",
+                traits: ["热心尽责", "善于合作", "重视和谐", "善于交际", "传统守序", "关怀他人"]
+            },
+            "ENFJ": {
+                name: "主人公型",
+                shortDescription: "ENFJ型人格富有魅力、善解人意且具有说服力，他们天生善于理解并激励他人。他们致力于帮助他人成长，是充满激情的领导者和老师。",
+                fullDescription: "ENFJ型人格是富有魅力的教师，他们外向、热情、善解人意，天生善于理解并激励他人。ENFJ型的人致力于帮助他人成长和发展，是充满激情的领导者和老师。他们价值观驱动，寻求和谐，善于建立深厚的联系和团队凝聚力。ENFJ型的人通常是组织的灵魂人物，但可能忽视自己的需求和对现实的客观评估。",
+                strengths: [
+                    "富有魅力，善于领导",
+                    "善解人意，理解他人",
+                    "具有说服力，善于激励",
+                    "价值观驱动，寻求和谐",
+                    "善于建立深厚联系"
+                ],
+                weaknesses: [
+                    "可能忽视自己的需求",
+                    "对批评过度敏感",
+                    "可能过于理想主义",
+                    "可能过度投入他人问题",
+                    "可能忽视实际限制"
+                ],
+                careerSuggestions: [
+                    "教师/教授",
+                    "心理咨询师",
+                    "人力资源经理",
+                    "公关专员",
+                    "非营利组织管理者",
+                    "政治家",
+                    "作家/演讲者",
+                    "团队教练"
+                ],
+                famousPeople: [
+                    { name: "马丁·路德·金", role: "民权领袖" },
+                    { name: "奥普拉·温弗瑞", role: "电视主持人" },
+                    { name: "巴拉克·奥巴马", role: "美国前总统" },
+                    { name: "约翰·F·肯尼迪", role: "美国前总统" },
+                    { name: "马拉拉·优素福扎伊", role: "活动家" }
+                ],
+                comparison: {
+                    similar: "与ESFJ和INFJ相似，都注重人际关系和理想",
+                    different: "与ISTP和INTP差异较大，后者更注重分析和独立"
+                },
+                category: "diplomats",
+                traits: ["富有魅力", "善解人意", "具有说服力", "理想主义", "善于领导", "关怀他人"]
+            },
+            "ENTJ": {
+                name: "指挥官型",
+                shortDescription: "ENTJ型人格是 bold、富有想象力的领导者，善于制定长期计划并组织资源实现目标。他们善于看到低效和低效，并制定解决方案。",
+                fullDescription: "ENTJ型人格是果敢的指挥官，他们外向、果断、富有战略思维，善于制定长期计划并组织资源实现目标。ENTJ型的人善于看到低效和问题，并制定解决方案。他们果断自信，重视能力和知识，是 strategic 的规划者和领导者。ENTJ型的人通常是变革的推动者，但可能忽视他人的情感需求和团队建设。",
+                strengths: [
+                    "果断自信，善于领导",
+                    "富有战略思维",
+                    "善于制定长期计划",
+                    "注重效率，解决问题",
+                    "目标导向，追求成就"
+                ],
+                weaknesses: [
+                    "可能显得专横或冷漠",
+                    "可能忽视他人情感",
+                    "对低效率缺乏耐心",
+                    "可能过于批判",
+                    "可能忽视细节"
+                ],
+                careerSuggestions: [
+                    "首席执行官",
+                    "律师",
+                    "管理顾问",
+                    "企业家",
+                    "军官",
+                    "投资银行家",
+                    "政治家",
+                    "项目经理"
+                ],
+                famousPeople: [
+                    { name: "玛格丽特·撒切尔", role: "英国前首相" },
+                    { name: "史蒂夫·乔布斯", role: "苹果创始人" },
+                    { name: "富兰克林·D·罗斯福", role: "美国前总统" },
+                    { name: "戈登·拉姆齐", role: "厨师/电视名人" },
+                    { name: "希拉里·克林顿", role: "美国前国务卿" }
+                ],
+                comparison: {
+                    similar: "与ESTJ和INTJ相似，都注重战略和效率",
+                    different: "与ISFP和INFP差异较大，后者更注重情感和价值观"
+                },
+                category: "analysts",
+                traits: ["果断自信", "善于领导", "战略思维", "富有想象力", "注重效率", "目标导向"]
+            }
+        };
+
+        // 应用程序状态
+        const appState = {
+            currentQuestionIndex: 0,
+            answers: {},
+            result: null,
+            currentCategory: "all"
+        };
+
+        // DOM元素
+        const homePage = document.getElementById('home-page');
+        const welcomePage = document.getElementById('welcome-page');
+        const testPage = document.getElementById('test-page');
+        const resultPage = document.getElementById('result-page');
+        const detailPage = document.getElementById('detail-page');
+        const navHome = document.getElementById('nav-home');
+        const navTest = document.getElementById('nav-test');
+        const navResult = document.getElementById('nav-result');
+        const startTestBtn = document.getElementById('start-test');
+        const startTestHomeBtn = document.getElementById('start-test-home');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitTestBtn = document.getElementById('submit-test');
+        const resetTestBtn = document.getElementById('reset-test');
+        const viewDetailBtn = document.getElementById('view-detail');
+        const backToResultBtn = document.getElementById('back-to-result');
+        const progressText = document.getElementById('progress-text');
+        const progressFill = document.getElementById('progress-fill');
+        const questionContainer = document.getElementById('question-container');
+        const detailContent = document.getElementById('detail-content');
+        const detailTypeTitle = document.getElementById('detail-type-title');
+        const mbtiTypesContainer = document.getElementById('mbti-types-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // 检查是否有存储的结果
+        function checkStoredResult() {
+            const storedResult = localStorage.getItem('mbtiTestResult');
+            if (storedResult) {
+                try {
+                    const result = JSON.parse(storedResult);
+                    appState.result = result;
+                    navResult.classList.remove('hidden');
+                } catch (e) {
+                    console.error('解析存储结果时出错:', e);
+                }
+            }
+        }
+
+        // 初始化应用程序
+        function initApp() {
+            checkStoredResult();
+            
+            // 生成人格分类卡片
+            generateMBTITypeCards();
+            
+            // 设置事件监听器
+            navHome.addEventListener('click', () => showPage('home'));
+            navTest.addEventListener('click', () => showPage('welcome'));
+            navResult.addEventListener('click', () => {
+                if (appState.result) {
+                    showResultPage();
+                } else {
+                    showPage('welcome');
+                }
+            });
+            
+            startTestBtn.addEventListener('click', startTest);
+            startTestHomeBtn.addEventListener('click', () => showPage('welcome'));
+            prevBtn.addEventListener('click', showPreviousQuestion);
+            nextBtn.addEventListener('click', showNextQuestion);
+            submitTestBtn.addEventListener('click', calculateResult);
+            resetTestBtn.addEventListener('click', resetTest);
+            viewDetailBtn.addEventListener('click', showDetailPage);
+            backToResultBtn.addEventListener('click', () => {
+                detailPage.classList.add('hidden');
+                resultPage.classList.remove('hidden');
+            });
+            
+            // 设置筛选器按钮事件
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // 为当前按钮添加active类
+                    this.classList.add('active');
+                    // 更新当前类别
+                    appState.currentCategory = this.getAttribute('data-category');
+                    // 重新生成卡片
+                    generateMBTITypeCards();
+                });
+            });
+            
+            // 加载第一个问题
+            loadQuestion(appState.currentQuestionIndex);
+        }
+
+        // 生成MBTI人格类型卡片
+        function generateMBTITypeCards() {
+            mbtiTypesContainer.innerHTML = '';
+            
+            // 根据类别筛选类型
+            let typesToShow = Object.keys(mbtiDetailedDescriptions);
+            
+            if (appState.currentCategory !== 'all') {
+                typesToShow = typesToShow.filter(type => {
+                    return mbtiDetailedDescriptions[type].category === appState.currentCategory;
+                });
+            }
+            
+            // 为每个类型创建卡片
+            typesToShow.forEach(type => {
+                const description = mbtiDetailedDescriptions[type];
+                
+                // 确定哪些维度字母是活跃的
+                const letters = type.split('');
+                
+                const card = document.createElement('div');
+                card.className = 'mbti-type-card';
+                card.dataset.type = type;
+                
+                card.innerHTML = `
+                    <div class="mbti-type-header">
+                        <div class="mbti-type-code">${type}</div>
+                        <div class="mbti-type-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="mbti-type-name">${description.name}</div>
+                    <div class="mbti-type-description">${description.shortDescription}</div>
+                    <div class="dimension-indicator">
+                        <div class="dimension-letter ${letters[0] === 'E' ? 'active' : ''}">E</div>
+                        <div class="dimension-letter ${letters[0] === 'I' ? 'active' : ''}">I</div>
+                        <div class="dimension-letter ${letters[1] === 'S' ? 'active' : ''}">S</div>
+                        <div class="dimension-letter ${letters[1] === 'N' ? 'active' : ''}">N</div>
+                        <div class="dimension-letter ${letters[2] === 'T' ? 'active' : ''}">T</div>
+                        <div class="dimension-letter ${letters[2] === 'F' ? 'active' : ''}">F</div>
+                        <div class="dimension-letter ${letters[3] === 'J' ? 'active' : ''}">J</div>
+                        <div class="dimension-letter ${letters[3] === 'P' ? 'active' : ''}">P</div>
+                    </div>
+                    <div class="mbti-type-traits">
+                        ${description.traits.slice(0, 3).map(trait => `
+                            <div class="mbti-type-trait">${trait}</div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                // 添加点击事件，查看该类型的详细信息
+                card.addEventListener('click', () => {
+                    showTypeDetail(type);
+                });
+                
+                mbtiTypesContainer.appendChild(card);
+            });
+        }
+
+        // 显示类型详细信息
+        function showTypeDetail(type) {
+            const description = mbtiDetailedDescriptions[type];
+            
+            // 设置标题
+            detailTypeTitle.textContent = `${type} - ${description.name}`;
+            
+            // 构建详细内容
+            detailContent.innerHTML = `
+                <div class="detail-section">
+                    <h3 class="section-title">人格概述</h3>
+                    <div class="detail-content">
+                        <p>${description.fullDescription}</p>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">优势与劣势</h3>
+                    <div class="detail-content">
+                        <h4>主要优势：</h4>
+                        <div class="strength-list">
+                            ${description.strengths.map(strength => `
+                                <div class="strength-item">${strength}</div>
+                            `).join('')}
+                        </div>
+                        
+                        <h4 style="margin-top: 30px;">可能弱点：</h4>
+                        <div class="weakness-list">
+                            ${description.weaknesses.map(weakness => `
+                                <div class="weakness-item">${weakness}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">职业建议</h3>
+                    <div class="detail-content">
+                        <p>${description.name}型人格在以下领域可能会感到满足并取得成功：</p>
+                        <div class="career-list">
+                            ${description.careerSuggestions.map(career => `
+                                <div class="career-item">${career}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">知名代表人物</h3>
+                    <div class="detail-content">
+                        <p>以下是一些被认为是${type}型人格的知名人士：</p>
+                        <div class="famous-people">
+                            ${description.famousPeople.map(person => `
+                                <div class="famous-person">
+                                    <div class="person-image">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="person-name">${person.name}</div>
+                                    <div class="person-role">${person.role}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">人格类型比较</h3>
+                    <div class="detail-content">
+                        <p>${description.comparison.similar}</p>
+                        <p>${description.comparison.different}</p>
+                    </div>
+                </div>
+            `;
+            
+            // 显示详情页面
+            homePage.classList.add('hidden');
+            welcomePage.classList.add('hidden');
+            testPage.classList.add('hidden');
+            resultPage.classList.add('hidden');
+            detailPage.classList.remove('hidden');
+            
+            // 更新导航按钮状态
+            navHome.classList.remove('active');
+            navTest.classList.remove('active');
+            navResult.classList.remove('active');
+        }
+
+        // 显示页面
+        function showPage(page) {
+            // 隐藏所有页面
+            homePage.classList.add('hidden');
+            welcomePage.classList.add('hidden');
+            testPage.classList.add('hidden');
+            resultPage.classList.add('hidden');
+            detailPage.classList.add('hidden');
+            
+            // 显示目标页面
+            if (page === 'home') {
+                homePage.classList.remove('hidden');
+                navHome.classList.add('active');
+                navTest.classList.remove('active');
+                navResult.classList.remove('active');
+            } else if (page === 'welcome') {
+                welcomePage.classList.remove('hidden');
+                navHome.classList.remove('active');
+                navTest.classList.add('active');
+                navResult.classList.remove('active');
+            }
+        }
+
+        // 开始测试
+        function startTest() {
+            welcomePage.classList.add('hidden');
+            testPage.classList.remove('hidden');
+            updateProgress();
+            
+            // 更新导航按钮状态
+            navHome.classList.remove('active');
+            navTest.classList.add('active');
+            navResult.classList.remove('active');
+        }
+
+        // 加载问题
+        function loadQuestion(index) {
+            const question = mbtiQuestions[index];
+            
+            // 创建问题HTML
+            questionContainer.innerHTML = `
+                <div class="question-number">问题 ${index + 1} / ${mbtiQuestions.length}</div>
+                <div class="question-text">${question.text}</div>
+                <div class="options-container">
+                    ${question.options.map((option, i) => `
+                        <div class="option" data-index="${i}" data-value="${option.value}">
+                            <div class="option-marker"></div>
+                            <div class="option-text">${option.text}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // 设置选项点击事件
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除所有选项的选择状态
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 设置当前选项为选中状态
+                    this.classList.add('selected');
+                    
+                    // 保存答案
+                    const questionId = question.id;
+                    const value = this.getAttribute('data-value');
+                    appState.answers[questionId] = value;
+                    
+                    // 更新导航按钮状态
+                    updateNavigationButtons();
+                });
+            });
+            
+            // 如果之前已回答过这个问题，恢复选择状态
+            if (appState.answers[question.id]) {
+                const savedValue = appState.answers[question.id];
+                const optionIndex = question.options.findIndex(opt => opt.value === savedValue);
+                if (optionIndex !== -1) {
+                    const optionElement = document.querySelector(`.option[data-index="${optionIndex}"]`);
+                    if (optionElement) {
+                        optionElement.classList.add('selected');
+                    }
+                }
+            }
+            
+            updateNavigationButtons();
+        }
+
+        // 更新进度
+        function updateProgress() {
+            const answeredCount = Object.keys(appState.answers).length;
+            const progressPercent = (answeredCount / mbtiQuestions.length) * 100;
+            
+            progressText.textContent = `${answeredCount}/${mbtiQuestions.length}`;
+            progressFill.style.width = `${progressPercent}%`;
+        }
+
+        // 更新导航按钮
+        function updateNavigationButtons() {
+            // 上一题按钮
+            prevBtn.disabled = appState.currentQuestionIndex === 0;
+            
+            // 下一题/提交按钮
+            const currentQuestionId = mbtiQuestions[appState.currentQuestionIndex].id;
+            const isCurrentQuestionAnswered = appState.answers[currentQuestionId];
+            
+            if (appState.currentQuestionIndex === mbtiQuestions.length - 1) {
+                // 最后一题
+                nextBtn.classList.add('hidden');
+                submitTestBtn.classList.remove('hidden');
+                submitTestBtn.disabled = !isCurrentQuestionAnswered;
+            } else {
+                // 不是最后一题
+                nextBtn.classList.remove('hidden');
+                submitTestBtn.classList.add('hidden');
+                nextBtn.disabled = !isCurrentQuestionAnswered;
+            }
+            
+            updateProgress();
+        }
+
+        // 显示上一题
+        function showPreviousQuestion() {
+            if (appState.currentQuestionIndex > 0) {
+                appState.currentQuestionIndex--;
+                loadQuestion(appState.currentQuestionIndex);
+            }
+        }
+
+        // 显示下一题
+        function showNextQuestion() {
+            const currentQuestionId = mbtiQuestions[appState.currentQuestionIndex].id;
+            
+            if (appState.answers[currentQuestionId]) {
+                if (appState.currentQuestionIndex < mbtiQuestions.length - 1) {
+                    appState.currentQuestionIndex++;
+                    loadQuestion(appState.currentQuestionIndex);
+                }
+            }
+        }
+
+        // 计算结果
+        function calculateResult() {
+            // 初始化维度分数
+            const dimensionScores = {
+                E: 0, I: 0,
+                S: 0, N: 0,
+                T: 0, F: 0,
+                J: 0, P: 0
+            };
+            
+            // 计算每个维度的分数
+            mbtiQuestions.forEach(question => {
+                const answer = appState.answers[question.id];
+                if (answer) {
+                    dimensionScores[answer]++;
+                }
+            });
+            
+            // 确定MBTI类型
+            const mbtiType = 
+                (dimensionScores.E > dimensionScores.I ? 'E' : 'I') +
+                (dimensionScores.S > dimensionScores.N ? 'S' : 'N') +
+                (dimensionScores.T > dimensionScores.F ? 'T' : 'F') +
+                (dimensionScores.J > dimensionScores.P ? 'J' : 'P');
+            
+            // 创建结果对象
+            const result = {
+                type: mbtiType,
+                dimensionScores: dimensionScores,
+                date: new Date().toISOString()
+            };
+            
+            appState.result = result;
+            
+            // 保存到本地存储
+            localStorage.setItem('mbtiTestResult', JSON.stringify(result));
+            
+            // 显示结果页面
+            showResultPage();
+        }
+
+        // 显示结果页面
+        function showResultPage() {
+            homePage.classList.add('hidden');
+            welcomePage.classList.add('hidden');
+            testPage.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+            detailPage.classList.add('hidden');
+            
+            navResult.classList.remove('hidden');
+            navHome.classList.remove('active');
+            navTest.classList.remove('active');
+            navResult.classList.add('active');
+            
+            const result = appState.result;
+            const description = mbtiDetailedDescriptions[result.type];
+            
+            // 设置MBTI类型和名称
+            document.getElementById('mbti-type').textContent = result.type;
+            document.getElementById('personality-name').textContent = description.name;
+            
+            // 设置描述
+            document.getElementById('result-description').textContent = description.shortDescription;
+            
+            // 设置维度结果
+            const dimensionsContainer = document.getElementById('dimensions-container');
+            dimensionsContainer.innerHTML = '';
+            
+            const dimensions = [
+                { label: "外向(E) / 内向(I)", left: "E", right: "I", leftScore: result.dimensionScores.E, rightScore: result.dimensionScores.I },
+                { label: "实感(S) / 直觉(N)", left: "S", right: "N", leftScore: result.dimensionScores.S, rightScore: result.dimensionScores.N },
+                { label: "思维(T) / 情感(F)", left: "T", right: "F", leftScore: result.dimensionScores.T, rightScore: result.dimensionScores.F },
+                { label: "判断(J) / 知觉(P)", left: "J", right: "P", leftScore: result.dimensionScores.J, rightScore: result.dimensionScores.P }
+            ];
+            
+            dimensions.forEach(dim => {
+                const total = dim.leftScore + dim.rightScore;
+                const leftPercent = total > 0 ? (dim.leftScore / total) * 100 : 50;
+                const rightPercent = total > 0 ? (dim.rightScore / total) * 100 : 50;
+                
+                const dimensionElement = document.createElement('div');
+                dimensionElement.className = 'dimension';
+                dimensionElement.innerHTML = `
+                    <div class="dimension-label">${dim.label}</div>
+                    <div class="dimension-value">${dim.leftScore} : ${dim.rightScore}</div>
+                    <div class="dimension-bar">
+                        <div class="dimension-fill" style="width: ${leftPercent}%"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+                        <span style="color: ${dim.leftScore > dim.rightScore ? 'var(--primary-pink)' : 'var(--text-muted)'}">${dim.left}</span>
+                        <span style="color: ${dim.rightScore > dim.leftScore ? 'var(--primary-pink)' : 'var(--text-muted)'}">${dim.right}</span>
+                    </div>
+                `;
+                
+                dimensionsContainer.appendChild(dimensionElement);
+            });
+            
+            // 设置性格特质
+            const traitsContainer = document.getElementById('traits-container');
+            traitsContainer.innerHTML = '';
+            
+            // 使用前6个特质显示
+            const traitsToShow = description.traits.slice(0, 6);
+            traitsToShow.forEach(trait => {
+                const traitElement = document.createElement('div');
+                traitElement.className = 'trait';
+                traitElement.textContent = trait;
+                traitsContainer.appendChild(traitElement);
+            });
+        }
+
+        // 显示详细分析页面
+        function showDetailPage() {
+            resultPage.classList.add('hidden');
+            detailPage.classList.remove('hidden');
+            
+            const result = appState.result;
+            const description = mbtiDetailedDescriptions[result.type];
+            
+            // 设置标题
+            detailTypeTitle.textContent = `${result.type} - ${description.name}`;
+            
+            // 构建详细内容
+            detailContent.innerHTML = `
+                <div class="detail-section">
+                    <h3 class="section-title">人格概述</h3>
+                    <div class="detail-content">
+                        <p>${description.fullDescription}</p>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">优势与劣势</h3>
+                    <div class="detail-content">
+                        <h4>主要优势：</h4>
+                        <div class="strength-list">
+                            ${description.strengths.map(strength => `
+                                <div class="strength-item">${strength}</div>
+                            `).join('')}
+                        </div>
+                        
+                        <h4 style="margin-top: 30px;">可能弱点：</h4>
+                        <div class="weakness-list">
+                            ${description.weaknesses.map(weakness => `
+                                <div class="weakness-item">${weakness}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">职业建议</h3>
+                    <div class="detail-content">
+                        <p>${description.name}型人格在以下领域可能会感到满足并取得成功：</p>
+                        <div class="career-list">
+                            ${description.careerSuggestions.map(career => `
+                                <div class="career-item">${career}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">知名代表人物</h3>
+                    <div class="detail-content">
+                        <p>以下是一些被认为是${result.type}型人格的知名人士：</p>
+                        <div class="famous-people">
+                            ${description.famousPeople.map(person => `
+                                <div class="famous-person">
+                                    <div class="person-image">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="person-name">${person.name}</div>
+                                    <div class="person-role">${person.role}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 class="section-title">人格类型比较</h3>
+                    <div class="detail-content">
+                        <p>${description.comparison.similar}</p>
+                        <p>${description.comparison.different}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 重置测试
+        function resetTest() {
+            // 清除状态
+            appState.currentQuestionIndex = 0;
+            appState.answers = {};
+            appState.result = null;
+            
+            // 清除本地存储
+            localStorage.removeItem('mbtiTestResult');
+            
+            // 隐藏结果按钮
+            navResult.classList.add('hidden');
+            
+            // 返回主页
+            resultPage.classList.add('hidden');
+            detailPage.classList.add('hidden');
+            homePage.classList.remove('hidden');
+            
+            // 更新导航按钮
+            navHome.classList.add('active');
+            navTest.classList.remove('active');
+            navResult.classList.remove('active');
+            
+            // 重新加载第一个问题
+            loadQuestion(appState.currentQuestionIndex);
+        }
+
+        // 初始化应用程序
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
